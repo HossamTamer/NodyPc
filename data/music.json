@@ -1,0 +1,13 @@
+{
+  "active": "song2.mp3",
+  "songs": [
+    {
+      "id": "song1.mp3",
+      "name": "Alec Benjamin - Let Me Down Slowly"
+    },
+    {
+      "id": "song2.mp3",
+      "name": "عبدالله بن شايق - قالت تذكر من معك"
+    }
+  ]
+}

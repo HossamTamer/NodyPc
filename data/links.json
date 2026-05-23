@@ -1,0 +1,7 @@
+[
+  { "id": 1, "label": "TikAlert Donation", "url": "https://tikalert-eg.com/Nody", "color": "tikalert" },
+  { "id": 2, "label": "Donation $", "url": "https://creators.sa/nodyp", "color": "donation" },
+  { "id": 3, "label": "WhatsApp Channel", "url": "https://www.whatsapp.com/channel/0029Vb41mJVElagxEkpaqi47", "color": "whatsapp" },
+  { "id": 4, "label": "Discord", "url": "https://discord.gg/tjZBsBn9", "color": "discord" },
+  { "id": 5, "label": "TikTok", "url": "https://www.tiktok.com/@nodypc", "color": "tiktok" }
+]

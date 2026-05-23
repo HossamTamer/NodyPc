@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NodyPc — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{min-height:100vh;background:#07080f;font-family:'Rajdhani',sans-serif;color:#e0e7ff;}
+
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;background:rgba(15,17,35,0.98);border-bottom:1px solid rgba(99,102,241,0.2);position:sticky;top:0;z-index:10;}
+    .logo{font-family:'Orbitron',sans-serif;font-size:1.1rem;font-weight:900;letter-spacing:2px;}
+    .logo span{color:#818cf8;}
+    .topbar-right{display:flex;gap:10px;}
+    .btn-sm{padding:7px 16px;border-radius:7px;border:1px solid;font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;cursor:pointer;text-decoration:none;transition:background 0.2s,transform 0.15s;}
+    .btn-sm:hover{transform:translateY(-1px);}
+    .btn-view{background:rgba(99,102,241,0.1);border-color:rgba(99,102,241,0.35);color:#a5b4fc;}
+    .btn-logout{background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.3);color:#fca5a5;}
+
+    .main{max-width:720px;margin:2rem auto;padding:0 1.5rem 4rem;}
+
+    .section-title{font-family:'Orbitron',sans-serif;font-size:0.85rem;font-weight:700;color:#818cf8;letter-spacing:2px;text-transform:uppercase;margin-bottom:1.1rem;display:flex;align-items:center;gap:8px;}
+
+    .card{background:rgba(15,17,35,0.97);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:1.5rem;margin-bottom:1rem;}
+    .card:hover{border-color:rgba(99,102,241,0.2);}
+
+    label{display:block;font-size:0.75rem;color:#6b7280;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;}
+    input[type=text],input[type=url],input[type=file],select{width:100%;padding:10px 12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:#e0e7ff;font-family:'Rajdhani',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.2s;}
+    input:focus,select:focus{border-color:rgba(99,102,241,0.5);}
+    select option{background:#0f1123;}
+    input[type=file]{cursor:pointer;padding:8px 12px;}
+
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+    .mb{margin-bottom:10px;}
+
+    .btn-primary{padding:10px 24px;background:rgba(99,102,241,0.15);border:1px solid rgba(99,102,241,0.4);border-radius:8px;color:#a5b4fc;font-family:'Rajdhani',sans-serif;font-size:0.95rem;font-weight:600;cursor:pointer;transition:background 0.2s,transform 0.15s;letter-spacing:1px;}
+    .btn-primary:hover{background:rgba(99,102,241,0.25);transform:translateY(-1px);}
+    .btn-primary:disabled{opacity:0.4;cursor:not-allowed;transform:none;}
+
+    .btn-danger{padding:7px 14px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.25);border-radius:6px;color:#fca5a5;font-family:'Rajdhani',sans-serif;font-size:0.8rem;font-weight:600;cursor:pointer;transition:background 0.15s;}
+    .btn-danger:hover{background:rgba(239,68,68,0.2);}
+
+    .btn-edit{padding:7px 14px;background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.25);border-radius:6px;color:#a5b4fc;font-family:'Rajdhani',sans-serif;font-size:0.8rem;font-weight:600;cursor:pointer;transition:background 0.15s;}
+    .btn-edit:hover{background:rgba(99,102,241,0.2);}
+
+    .btn-activate{padding:7px 14px;background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.25);border-radius:6px;color:#6ee7b7;font-family:'Rajdhani',sans-serif;font-size:0.8rem;font-weight:600;cursor:pointer;transition:background 0.15s;}
+    .btn-activate:hover{background:rgba(52,211,153,0.2);}
+
+    .item{display:flex;align-items:center;gap:12px;padding:13px 15px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:10px;margin-bottom:8px;transition:border-color 0.2s;}
+    .item:hover{border-color:rgba(99,102,241,0.25);}
+    .item-info{flex:1;min-width:0;}
+    .item-label{font-weight:600;font-size:0.95rem;color:#e0e7ff;margin-bottom:2px;}
+    .item-sub{font-size:0.78rem;color:#4b5563;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .item-actions{display:flex;gap:6px;flex-shrink:0;}
+
+    .color-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+    .dot-tikalert{background:#fda4af;}
+    .dot-donation{background:#6ee7b7;}
+    .dot-whatsapp{background:#4ade80;}
+    .dot-discord{background:#a5b4fc;}
+    .dot-tiktok{background:#e2e8f0;}
+    .dot-default{background:#818cf8;}
+
+    .active-badge{background:rgba(52,211,153,0.15);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:0.7rem;padding:2px 8px;border-radius:20px;font-weight:600;letter-spacing:1px;flex-shrink:0;}
+    .music-icon{font-size:1.2rem;flex-shrink:0;}
+
+    .upload-area{border:2px dashed rgba(99,102,241,0.25);border-radius:10px;padding:1.2rem;text-align:center;margin-bottom:10px;transition:border-color 0.2s;}
+    .upload-area:hover{border-color:rgba(99,102,241,0.45);}
+    .upload-hint{font-size:0.8rem;color:#4b5563;margin-top:6px;}
+
+    .separator{height:1px;background:rgba(255,255,255,0.05);margin:1.5rem 0;}
+
+    .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(60px);background:rgba(15,17,35,0.97);border:1px solid rgba(99,102,241,0.4);color:#a5b4fc;padding:10px 24px;border-radius:30px;font-size:0.9rem;font-weight:600;opacity:0;transition:all 0.3s;pointer-events:none;z-index:999;}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+    .toast.success{border-color:rgba(52,211,153,0.4);color:#6ee7b7;}
+    .toast.error{border-color:rgba(239,68,68,0.4);color:#fca5a5;}
+
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:100;display:none;align-items:center;justify-content:center;}
+    .modal-overlay.open{display:flex;}
+    .modal{background:#0f1123;border:1px solid rgba(99,102,241,0.3);border-radius:16px;padding:2rem;width:90%;max-width:420px;}
+    .modal h3{font-family:'Orbitron',sans-serif;font-size:0.85rem;color:#818cf8;margin-bottom:1.2rem;letter-spacing:2px;}
+    .modal-btns{display:flex;gap:10px;margin-top:1.2rem;}
+    .btn-save{flex:1;padding:10px;background:rgba(99,102,241,0.15);border:1px solid rgba(99,102,241,0.4);border-radius:8px;color:#a5b4fc;font-family:'Rajdhani',sans-serif;font-size:0.95rem;font-weight:600;cursor:pointer;}
+    .btn-cancel{flex:1;padding:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;color:#6b7280;font-family:'Rajdhani',sans-serif;font-size:0.95rem;font-weight:600;cursor:pointer;}
+
+    .empty{text-align:center;color:#374151;padding:1.5rem;font-size:0.9rem;}
+    .progress{height:3px;background:rgba(99,102,241,0.15);border-radius:2px;margin-top:8px;overflow:hidden;display:none;}
+    .progress-bar{height:100%;background:linear-gradient(90deg,#6366f1,#a855f7);width:0%;transition:width 0.3s;border-radius:2px;}
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">Nody<span>Pc</span></div>
+  <div class="topbar-right">
+    <a class="btn-sm btn-view" href="/" target="_blank">← View Site</a>
+    <a class="btn-sm btn-logout" href="/admin/logout">Logout</a>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ══════════════ MUSIC SECTION ══════════════ -->
+  <div class="section-title">🎵 Background Music</div>
+
+  <div class="card">
+    <div class="section-title" style="font-size:0.75rem;margin-bottom:1rem;">⬆️ Upload New Song</div>
+    <div class="upload-area">
+      <input type="file" id="song-file" accept=".mp3,audio/mpeg" style="max-width:300px;margin:0 auto;display:block;"/>
+      <div class="upload-hint">MP3 only — max 15MB</div>
+    </div>
+    <div class="mb">
+      <label>Song Name (for display)</label>
+      <input type="text" id="song-name" placeholder="e.g. Artist - Song Title"/>
+    </div>
+    <div class="progress" id="upload-progress"><div class="progress-bar" id="progress-bar"></div></div>
+    <button class="btn-primary" id="upload-btn" onclick="uploadSong()">⬆️ Upload Song</button>
+  </div>
+
+  <div class="card">
+    <div class="section-title" style="font-size:0.75rem;margin-bottom:1rem;">🎶 Song List — اختار الأغنية النشطة</div>
+    <div id="songs-list"><div class="empty">Loading...</div></div>
+  </div>
+
+  <div class="separator"></div>
+
+  <!-- ══════════════ LINKS SECTION ══════════════ -->
+  <div class="section-title">🔗 Links</div>
+
+  <div class="card">
+    <div class="section-title" style="font-size:0.75rem;margin-bottom:1rem;">➕ Add New Link</div>
+    <div class="row2">
+      <div>
+        <label>Link Name</label>
+        <input type="text" id="new-label" placeholder="e.g. My YouTube"/>
+      </div>
+      <div>
+        <label>URL</label>
+        <input type="url" id="new-url" placeholder="https://..."/>
+      </div>
+    </div>
+    <div class="mb">
+      <label>Color Style</label>
+      <select id="new-color">
+        <option value="tikalert">🔴 Red — TikAlert</option>
+        <option value="donation">🟢 Green — Donation</option>
+        <option value="whatsapp">🟩 WhatsApp Green</option>
+        <option value="discord">🟣 Discord Purple</option>
+        <option value="tiktok">⚪ White — TikTok</option>
+        <option value="default">🔵 Default Blue</option>
+      </select>
+    </div>
+    <button class="btn-primary" onclick="addLink()">+ Add Link</button>
+  </div>
+
+  <div class="card">
+    <div class="section-title" style="font-size:0.75rem;margin-bottom:1rem;">📋 Current Links</div>
+    <div id="links-list"><div class="empty">Loading...</div></div>
+  </div>
+
+</div>
+
+<!-- Edit Link Modal -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal">
+    <h3>✏️ Edit Link</h3>
+    <input type="hidden" id="edit-id"/>
+    <div class="mb">
+      <label>Link Name</label>
+      <input type="text" id="edit-label"/>
+    </div>
+    <div class="mb">
+      <label>URL</label>
+      <input type="url" id="edit-url"/>
+    </div>
+    <div>
+      <label>Color Style</label>
+      <select id="edit-color">
+        <option value="tikalert">🔴 Red — TikAlert</option>
+        <option value="donation">🟢 Green — Donation</option>
+        <option value="whatsapp">🟩 WhatsApp Green</option>
+        <option value="discord">🟣 Discord Purple</option>
+        <option value="tiktok">⚪ White — TikTok</option>
+        <option value="default">🔵 Default Blue</option>
+      </select>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-save" onclick="saveEdit()">Save</button>
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ─── Toast ────────────────────────────────────────────────────────
+  function toast(msg, type) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show ' + (type||'');
+    setTimeout(function(){ t.className = 'toast'; }, 2800);
+  }
+
+  // ─── MUSIC ───────────────────────────────────────────────────────
+  var currentActive = null;
+
+  function loadSongs() {
+    fetch('/api/music').then(r=>r.json()).then(function(data) {
+      currentActive = data.active;
+      var el = document.getElementById('songs-list');
+      if (!data.songs.length) { el.innerHTML = '<div class="empty">No songs yet.</div>'; return; }
+      el.innerHTML = data.songs.map(function(s) {
+        var isActive = s.id === data.active;
+        return '<div class="item">' +
+          '<span class="music-icon">' + (isActive ? '🎵' : '🎶') + '</span>' +
+          '<div class="item-info">' +
+            '<div class="item-label">' + esc(s.name) + '</div>' +
+            '<div class="item-sub">' + esc(s.id) + '</div>' +
+          '</div>' +
+          (isActive
+            ? '<span class="active-badge">▶ ACTIVE</span>'
+            : '<button class="btn-activate" onclick="setActive(\'' + esc(s.id) + '\')">Set Active</button>'
+          ) +
+          (!isActive
+            ? '<button class="btn-danger" onclick="deleteSong(\'' + esc(s.id) + '\')">Delete</button>'
+            : ''
+          ) +
+        '</div>';
+      }).join('');
+    });
+  }
+
+  function setActive(id) {
+    fetch('/api/music/active', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ id: id })
+    }).then(r=>r.json()).then(function(res) {
+      if (res.success) { loadSongs(); toast('✅ Active song changed! Reload site to hear it.', 'success'); }
+      else toast('❌ Error', 'error');
+    });
+  }
+
+  function deleteSong(id) {
+    if (!confirm('Delete this song?')) return;
+    fetch('/api/music/' + encodeURIComponent(id), { method: 'DELETE' })
+      .then(r=>r.json()).then(function(res) {
+        if (res.success) { loadSongs(); toast('🗑️ Deleted', 'success'); }
+        else if (res.error === 'cant_delete_active') toast('❌ Cannot delete the active song', 'error');
+        else toast('❌ Error', 'error');
+      });
+  }
+
+  function uploadSong() {
+    var file = document.getElementById('song-file').files[0];
+    var name = document.getElementById('song-name').value.trim();
+    if (!file) { toast('❌ Pick an MP3 file first', 'error'); return; }
+    if (!name) { name = file.name.replace('.mp3',''); }
+
+    var formData = new FormData();
+    formData.append('song', file);
+    formData.append('name', name);
+
+    var btn  = document.getElementById('upload-btn');
+    var prog = document.getElementById('upload-progress');
+    var bar  = document.getElementById('progress-bar');
+    btn.disabled = true;
+    btn.textContent = 'Uploading...';
+    prog.style.display = 'block';
+
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', '/api/music/upload');
+    xhr.upload.onprogress = function(e) {
+      if (e.lengthComputable) bar.style.width = (e.loaded/e.total*100) + '%';
+    };
+    xhr.onload = function() {
+      btn.disabled = false;
+      btn.textContent = '⬆️ Upload Song';
+      prog.style.display = 'none';
+      bar.style.width = '0%';
+      var res = JSON.parse(xhr.responseText);
+      if (res.success) {
+        document.getElementById('song-file').value = '';
+        document.getElementById('song-name').value = '';
+        loadSongs();
+        toast('✅ Song uploaded!', 'success');
+      } else {
+        toast('❌ Upload failed', 'error');
+      }
+    };
+    xhr.onerror = function() {
+      btn.disabled = false;
+      btn.textContent = '⬆️ Upload Song';
+      toast('❌ Upload error', 'error');
+    };
+    xhr.send(formData);
+  }
+
+  // ─── LINKS ───────────────────────────────────────────────────────
+  function loadLinks() {
+    fetch('/api/links').then(r=>r.json()).then(function(links) {
+      var el = document.getElementById('links-list');
+      if (!links.length) { el.innerHTML = '<div class="empty">No links yet.</div>'; return; }
+      el.innerHTML = links.map(function(l) {
+        return '<div class="item">' +
+          '<span class="color-dot dot-' + l.color + '"></span>' +
+          '<div class="item-info">' +
+            '<div class="item-label">' + esc(l.label) + '</div>' +
+            '<div class="item-sub">' + esc(l.url) + '</div>' +
+          '</div>' +
+          '<div class="item-actions">' +
+            '<button class="btn-edit" onclick="openEdit(' + l.id + ',\'' + escJ(l.label) + '\',\'' + escJ(l.url) + '\',\'' + l.color + '\')">Edit</button>' +
+            '<button class="btn-danger" onclick="deleteLink(' + l.id + ')">Delete</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    });
+  }
+
+  function addLink() {
+    var label = document.getElementById('new-label').value.trim();
+    var url   = document.getElementById('new-url').value.trim();
+    var color = document.getElementById('new-color').value;
+    if (!label || !url) { toast('❌ Fill name and URL', 'error'); return; }
+    fetch('/api/links', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({label,url,color}) })
+      .then(r=>r.json()).then(function() {
+        document.getElementById('new-label').value = '';
+        document.getElementById('new-url').value   = '';
+        loadLinks();
+        toast('✅ Link added!', 'success');
+      });
+  }
+
+  function deleteLink(id) {
+    if (!confirm('Delete this link?')) return;
+    fetch('/api/links/'+id, {method:'DELETE'}).then(function() { loadLinks(); toast('🗑️ Deleted', 'success'); });
+  }
+
+  function openEdit(id, label, url, color) {
+    document.getElementById('edit-id').value    = id;
+    document.getElementById('edit-label').value = label;
+    document.getElementById('edit-url').value   = url;
+    document.getElementById('edit-color').value = color;
+    document.getElementById('edit-modal').classList.add('open');
+  }
+
+  function closeModal() { document.getElementById('edit-modal').classList.remove('open'); }
+
+  function saveEdit() {
+    var id    = document.getElementById('edit-id').value;
+    var label = document.getElementById('edit-label').value.trim();
+    var url   = document.getElementById('edit-url').value.trim();
+    var color = document.getElementById('edit-color').value;
+    fetch('/api/links/'+id, { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify({label,url,color}) })
+      .then(function() { closeModal(); loadLinks(); toast('✅ Saved!', 'success'); });
+  }
+
+  document.getElementById('edit-modal').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function escJ(s){ return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
+
+  loadSongs();
+  loadLinks();
+</script>
+</body>
+</html>
